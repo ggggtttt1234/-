@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>薰衣草甜品屋 · 柳树后的花门</title>
+<meta name="description" content="柳树后的花门通向一间薰衣草色的甜品屋，帮店里的小客人送上他们点的甜品。" />
+<link rel="preload" as="image" href="assets/shop.jpg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="ic-tart" viewBox="0 0 48 48">
+      <path d="M8 30h32l-4 8a3 3 0 0 1-2.6 1.5H14.6A3 3 0 0 1 12 38z" style="fill:var(--d-crust)"/>
+      <path d="M9.5 26.5c0-5.8 6.5-9.5 14.5-9.5s14.5 3.7 14.5 9.5c0 2.4-6.5 4-14.5 4s-14.5-1.6-14.5-4z" style="fill:var(--d-cream)"/>
+      <path d="M24 10c4.6 0 7.6 3 7.6 7.4 0 3.6-3.2 6.6-7.6 6.6s-7.6-3-7.6-6.6C16.4 13 19.4 10 24 10z" style="fill:var(--d-berry)"/>
+      <path d="M24 6.5c2.4 2 3.6 4.2 2.6 6.4-1.6-.6-2.8-.4-4 .6-.9-2.4-.2-4.6 1.4-7z" style="fill:var(--d-leaf)"/>
+      <circle cx="21.4" cy="14.6" r="1" style="fill:var(--d-cream)"/>
+      <circle cx="26.2" cy="17.4" r="1" style="fill:var(--d-cream)"/>
+    </symbol>
+    <symbol id="ic-roll" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="27" rx="17" ry="13" style="fill:var(--d-cream)"/>
+      <ellipse cx="24" cy="26" rx="15" ry="11.4" style="fill:var(--d-matcha)"/>
+      <path d="M24 15.6c6 0 10.4 4.6 10.4 9.6S30 33.6 24 33.6 13.6 30.1 13.6 25.2c0-2 1-3.6 2.6-4.8" style="fill:none;stroke:var(--d-cream);stroke-width:2.4;stroke-linecap:round"/>
+      <circle cx="24" cy="22.4" r="3.4" style="fill:var(--d-cream)"/>
+      <path d="M20 9.5l8 2.6-1.6 4.4-8-2.6z" style="fill:var(--d-matcha)"/>
+    </symbol>
+    <symbol id="ic-pudding" viewBox="0 0 48 48">
+      <path d="M13 22h22l-2.6 13.4A4 4 0 0 1 28.5 39h-9a4 4 0 0 1-3.9-3.6z" style="fill:var(--d-cream)"/>
+      <path d="M14.8 24.4h18.4l-.6 3.2H15.4z" style="fill:var(--d-caramel)"/>
+      <path d="M12 21.6c0-2.6 5.4-4.4 12-4.4s12 1.8 12 4.4-5.4 4.2-12 4.2-12-1.6-12-4.2z" style="fill:var(--d-caramel)"/>
+      <ellipse cx="24" cy="41" rx="13" ry="3" style="fill:var(--d-glass)"/>
+      <circle cx="20" cy="15.6" r="2.6" style="fill:var(--d-berry)"/>
+    </symbol>
+    <symbol id="ic-parfait" viewBox="0 0 48 48">
+      <path d="M15 12h18l-3 26a4 4 0 0 1-4 3.4h-4A4 4 0 0 1 18 38z" style="fill:var(--d-glass)"/>
+      <path d="M16.6 21h14.8l-1.4 12.4H18z" style="fill:var(--d-berry)"/>
+      <path d="M15.6 14.6h16.8l-.5 7.6H16.1z" style="fill:var(--d-cream)"/>
+      <circle cx="24" cy="10" r="4.4" style="fill:var(--d-cream)"/>
+      <circle cx="24" cy="6.4" r="3" style="fill:var(--d-berry)"/>
+      <path d="M31 5.4l4.6 2.4-1 1.8-4.4-2.2z" style="fill:var(--d-leaf)"/>
+    </symbol>
+    <symbol id="ic-macaron" viewBox="0 0 48 48">
+      <path d="M9 21.4c0-5.4 6.7-9.4 15-9.4s15 4 15 9.4c0 1.6-1.2 2.8-2.8 2.8H11.8C10.2 24.2 9 23 9 21.4z" style="fill:var(--d-lilac)"/>
+      <path d="M10.4 25.6h27.2c1.2 0 2 .9 2 2 0 .8-.5 1.4-1.2 1.8-3.6 2-7.4 2.8-13.2 2.8h-2.4c-5.8 0-9.6-.8-13.2-2.8-.7-.4-1.2-1-1.2-1.8 0-1.1.8-2 2-2z" style="fill:var(--d-cream)"/>
+      <path d="M9 32.6c0 5.4 6.7 9.4 15 9.4s15-4 15-9.4c0-1.6-1.2-2.8-2.8-2.8H11.8C10.2 29.8 9 31 9 32.6z" style="fill:var(--d-lilac)"/>
+    </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24">
+      <path d="M12 21s-8.4-5.1-8.4-10.4A4.9 4.9 0 0 1 12 7.3a4.9 4.9 0 0 1 8.4 3.3C20.4 15.9 12 21 12 21z" style="fill:currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="app" data-component="AppShell">
+
+  <section class="gate" id="gateView" data-component="GateScene" aria-labelledby="gateTitle">
+    <div class="gate-frame">
+      <div class="gate-stage">
+        <img class="gate-art" src="assets/gate.jpg" alt="柳枝垂落的庭院里，一扇紫藤花纹的木门立在花丛尽头" />
+        <span class="gate-vignette" aria-hidden="true"></span>
+
+        <button class="door" id="doorBtn" type="button" data-component="DoorHotspot" aria-label="推开紫藤花门，走进甜品屋">
+          <span class="door-ring" aria-hidden="true"></span>
+          <span class="door-tip">推开这扇门</span>
+        </button>
+
+        <div class="gate-copy" data-component="GateCopy">
+          <p class="gate-kicker">柳树后的小店</p>
+          <h1 id="gateTitle">薰衣草甜品屋</h1>
+          <p class="gate-lede">花门后面是一间只有小动物知道的地方。<br />今天，轮到你系上围裙。</p>
+          <button class="btn btn-primary" id="enterBtn" type="button">推门进去 · 开始营业</button>
+          <p class="gate-hint">营业 60 秒 · 三个步骤就上手</p>
+        </div>
+
+        <ol class="gate-steps" data-component="GateSteps">
+          <li><span class="step-no">一</span>在甜品台点一份甜品</li>
+          <li><span class="step-no">二</span>点桌上冒出的订单小客人</li>
+          <li><span class="step-no">三</span>送错或让客人等急了会掉心</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shopView" data-component="ShopScene" aria-labelledby="shopTitle" hidden>
+    <h2 class="sr-only" id="shopTitle">店内营业中</h2>
+
+    <header class="hud" data-component="Hud">
+      <div class="hud-block">
+        <span class="hud-label">营业额</span>
+        <strong class="hud-value" id="scoreValue">0</strong>
+      </div>
+      <div class="hud-block hud-combo">
+        <span class="hud-label">连击</span>
+        <strong class="hud-value" id="comboValue">0</strong>
+        <span class="hud-mult" id="comboMult" aria-hidden="true">×1</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">耐心</span>
+        <span class="hud-hearts" id="hearts" role="img" aria-label="还有三条耐心">
+          <svg class="heart" aria-hidden="true"><use href="#ic-heart" /></svg>
+          <svg class="heart" aria-hidden="true"><use href="#ic-heart" /></svg>
+          <svg class="heart" aria-hidden="true"><use href="#ic-heart" /></svg>
+        </span>
+      </div>
+      <div class="hud-block hud-time">
+        <span class="hud-label">营业时间</span>
+        <strong class="hud-value"><span id="timeValue">60</span><span class="unit">s</span></strong>
+        <span class="hud-bar" aria-hidden="true"><span class="hud-bar-fill" id="timeBar"></span></span>
+      </div>
+      <button class="btn btn-ghost hud-mute" id="muteBtn" type="button" aria-pressed="false">声音 开</button>
+    </header>
+
+    <div class="stage-wrap" data-component="StageWrap">
+      <div class="stage" id="stage" data-component="ShopStage">
+        <img class="shop-art" src="assets/shop.jpg" alt="薰衣草色的甜品店内，圆桌上坐满了小猫、小狗和小熊顾客" />
+
+        <div class="seats" id="seats" data-component="SeatLayer">
+          <div class="seat seat-1">
+            <button class="seat-btn" type="button" data-slot="0" aria-label="左上靠窗的薰衣草桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-2">
+            <button class="seat-btn" type="button" data-slot="1" aria-label="右上粉色桌面的圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-3">
+            <button class="seat-btn" type="button" data-slot="2" aria-label="大厅左侧的大圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-4">
+            <button class="seat-btn" type="button" data-slot="3" aria-label="大厅右侧的圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-5">
+            <button class="seat-btn" type="button" data-slot="4" aria-label="左下角的小圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-6">
+            <button class="seat-btn" type="button" data-slot="5" aria-label="下方偏左的圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-7">
+            <button class="seat-btn" type="button" data-slot="6" aria-label="下方偏右的圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+          <div class="seat seat-8">
+            <button class="seat-btn" type="button" data-slot="7" aria-label="右下角的大圆桌"></button>
+            <div class="order" hidden>
+              <span class="order-bubble"><svg class="order-icon" aria-hidden="true"><use href="#ic-tart" /></svg></span>
+              <span class="order-name"></span>
+              <span class="order-bar"><span class="order-fill"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+        <div class="curtain" id="curtain" hidden>
+          <p class="curtain-title">营业中</p>
+          <p class="curtain-sub">小客人们马上就来了</p>
+          <button class="btn btn-primary" id="curtainBtn" type="button">开始接待</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="tray" data-component="DessertTray">
+      <div class="tray-head">
+        <span class="tray-label">甜品台</span>
+        <p class="tray-status" id="trayStatus" aria-live="polite">先挑一份甜品，再点桌上的小客人</p>
+      </div>
+      <div class="tray-list" role="group" aria-label="可选甜品">
+        <button class="dessert dessert-tart" type="button" data-dessert="0" aria-pressed="false">
+          <span class="dessert-key">1</span>
+          <svg class="dessert-icon" aria-hidden="true"><use href="#ic-tart" /></svg>
+          <span class="dessert-name">草莓小塔</span>
+        </button>
+        <button class="dessert dessert-roll" type="button" data-dessert="1" aria-pressed="false">
+          <span class="dessert-key">2</span>
+          <svg class="dessert-icon" aria-hidden="true"><use href="#ic-roll" /></svg>
+          <span class="dessert-name">抹茶瑞士卷</span>
+        </button>
+        <button class="dessert dessert-pudding" type="button" data-dessert="2" aria-pressed="false">
+          <span class="dessert-key">3</span>
+          <svg class="dessert-icon" aria-hidden="true"><use href="#ic-pudding" /></svg>
+          <span class="dessert-name">焦糖布丁</span>
+        </button>
+        <button class="dessert dessert-parfait" type="button" data-dessert="3" aria-pressed="false">
+          <span class="dessert-key">4</span>
+          <svg class="dessert-icon" aria-hidden="true"><use href="#ic-parfait" /></svg>
+          <span class="dessert-name">莓果圣代</span>
+        </button>
+        <button class="dessert dessert-macaron" type="button" data-dessert="4" aria-pressed="false">
+          <span class="dessert-key">5</span>
+          <svg class="dessert-icon" aria-hidden="true"><use href="#ic-macaron" /></svg>
+          <span class="dessert-name">紫罗兰马卡龙</span>
+        </button>
+      </div>
+    </footer>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="result" id="resultView" data-component="ResultPanel" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="result-card">
+      <p class="result-kicker" id="resultKicker">营业结束</p>
+      <h2 id="resultTitle">今天的甜品屋</h2>
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="result-label">营业额</span>
+          <strong class="result-value" id="resultScore">0</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">送对</span>
+          <strong class="result-value" id="resultServed">0</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">最长连击</span>
+          <strong class="result-value" id="resultCombo">0</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">最佳纪录</span>
+          <strong class="result-value" id="resultBest">0</strong>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote"></p>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="againBtn" type="button">再营业一局</button>
+        <button class="btn btn-ghost" id="backBtn" type="button">回到花门外</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>
